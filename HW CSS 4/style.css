@@ -1,0 +1,291 @@
+@import url('https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap');
+
+/* reset css */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+img {
+    width: 100%;
+}
+
+a {
+    text-decoration: none;
+}
+
+body {
+    font-family: "Almarai", sans-serif;
+    background-color: #FFFFFF;
+    overflow-x: hidden;
+}
+
+header {
+    width: 100%;
+    background-color: #fff;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+header .navContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #048CFF;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.navList {
+    display: flex;
+    align-items: center;
+}
+
+.navList a {
+    color: #4B5563;
+    font-size: 14px;
+    font-weight: 400;
+    margin: 0 13px;
+    transition: 0.3s;
+
+    &:hover {
+        color: #048CFF;
+
+    }
+
+    &:focus {
+        border-bottom: 1px solid #048CFF;
+        padding-bottom: 10px;
+    }
+
+}
+
+.navAction button {
+    background-color: #ffffff;
+    color: #048CFF;
+    border: 1px solid #048CFF;
+    border-radius: 9999px;
+    padding: 10px 20px;
+    margin: 0 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.navAction button:hover {
+    background-color: #048CFF;
+    color: #FFFFFF;
+}
+
+/* أيقونة القائمة مخفية في الكمبيوتر */
+.menu-icon {
+    display: none;
+    font-size: 1.5rem;
+    color: #048CFF;
+    cursor: pointer;
+}
+
+/* --- 3. القسم الرئيسي والمقالات (Main & Cards) --- */
+main {
+    background-color: #EBF5FF;
+    padding: 4rem 0 5.3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mainHeading {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.mainHeading i {
+    color: #048CFF;
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.mainHeading h1 {
+    color: #0F172A;
+    font-weight: 700;
+    font-size: 30px;
+    border-bottom: 2px solid #048CFF;
+    padding-bottom: 15px;
+}
+
+.mainCard {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    padding: 0 20px;
+}
+
+.everyCard {
+    background-color: #FFFFFF;
+    border-radius: 32px;
+    overflow: hidden;
+    transition: 0.3s;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+}
+
+.topCard {
+    position: relative;
+    overflow: hidden;
+    height: 200px;
+    transition: transform 0.4s ease;
+}
+
+.topCard h3 {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #1C64F2;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    z-index: 10;
+}
+
+.topCard img {
+    height: 100%;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.everyCard:hover img {
+    transform: scale(1.1);
+}
+
+.buttomCard {
+    padding: 24px;
+}
+
+.buttomCard .date {
+    display: flex;
+    justify-content: space-between;
+    color: #9CA3AF;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.date div {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.naws p {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #1E293B;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.everyCard:hover .naws p {
+    color: #048CFF;
+}
+
+.more {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.more h6 {
+    font-size: 14px;
+    color: #4B5563;
+}
+
+.more a {
+    color: #048CFF;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* --- 4. كود التجاوب (Media Queries) --- */
+
+@media (max-width: 768px) {
+
+    /* إظهار أيقونة القائمة */
+    .menu-icon {
+        display: block;
+        order: 2;
+    }
+
+    .logo {
+        order: 1;
+    }
+
+    .navAction {
+        order: 3;
+    }
+
+    /* تحويل الروابط لقائمة منسدلة */
+    header .navContainer .navList {
+        display: none;
+        /* مخفية */
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #fff;
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+    }
+
+    /* تظهر عند تفعيل كلاس active عبر JS */
+    header .navContainer .navList.active {
+        display: flex;
+    }
+
+    header .navContainer .navList a {
+        margin: 10px 0;
+        width: 100%;
+        text-align: center;
+    }
+
+    header .navContainer {
+        position: relative;
+        /* ضروري لتموضع القائمة المنسدلة */
+    }
+
+    .navAction button {
+        padding: 6px 12px;
+        font-size: 11px;
+        margin: 0 2px;
+    }
+
+    /* ضبط المقالات للموبايل */
+    .mainCard {
+        grid-template-columns: 1fr;
+        /* كرت واحد فقط بالعرض */
+    }
+
+    .mainHeading h1 {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo h3 {
+        display: none;
+        /* يبقى فقط الشعار (السماعة) لتوفير مساحة */
+    }
+}
